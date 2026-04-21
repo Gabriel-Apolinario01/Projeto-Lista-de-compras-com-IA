@@ -1,0 +1,86 @@
+<html>
+
+<head>
+    <style>
+        body{
+            background-color: lightgray;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 40px;
+            color: white;
+            background-color: blue;
+            text-shadow: 2px 2px 5px gray;
+            letter-spacing: 2px;
+            padding: 7px;
+        }
+
+        form {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 1px;
+            border-style: solid;
+        }
+
+        button{
+            padding: 10px;
+            font-size: 16px;
+            background-color: lightblue;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .inst{
+            text-align: center;
+            color: black;
+            font-size: 14px;
+            margin-right: 950px;
+            padding-left: 810px;
+        }
+
+        .lista {
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <h1>Lista de Compras</h1>
+
+    <!-- FORM NORMAL -->
+    <form method="POST">
+        <input name="item" placeholder="Digite um item">
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <!-- FORM IA -->
+    <form method="POST" action="/ia">
+        <input name="prompt" placeholder="Ex: churrasco, dieta, café da manhã">
+        <button type="submit">Gerar com IA</button>
+    </form>
+
+    <ul class="inst">
+        <li>Digite 's' para finalizar</li>
+    </ul>
+
+    <!-- LISTA -->
+    <div class="lista">
+        <p><strong>Lista:</strong></p>
+
+        <ul>
+            {% for item in lista %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+
+</html>
